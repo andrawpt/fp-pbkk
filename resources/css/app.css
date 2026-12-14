@@ -1,0 +1,214 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, -apple-system, sans-serif;
+
+    --color-paper: #FAF9F6;
+    --color-surface: #FFFFFF;
+    --color-subtle: #F3F1EC;
+    --color-line: #E5E1D8;
+    --color-line-strong: #D3CEC2;
+
+    --color-ink: #161816;
+    --color-ink-muted: #575C57;
+    --color-ink-faint: #787D77;
+
+    --color-forest: #1B5E3F;
+    --color-forest-hover: #144830;
+    --color-forest-soft: #EDF7F1;
+
+    --color-protein: #1D5B79;
+    --color-protein-soft: #EBF4F8;
+    --color-carbs: #9A5B13;
+    --color-carbs-soft: #FEF6E7;
+    --color-fat: #9E3B33;
+    --color-fat-soft: #FCEEEC;
+    --color-water: #0F6B78;
+    --color-water-soft: #E8F6F8;
+
+    --ease-out-expo: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+    html {
+        background-color: var(--color-paper);
+        color: var(--color-ink);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+    }
+
+    body {
+        font-family: var(--font-sans);
+        font-size: 1rem;
+        line-height: 1.55;
+        text-align: start;
+    }
+
+    ::selection {
+        background-color: #D5ECDF;
+        color: #103A26;
+    }
+
+    h1, h2 {
+        text-wrap: balance;
+        letter-spacing: -0.02em;
+    }
+
+    h1 {
+        line-height: 1.15;
+    }
+
+    h2 {
+        line-height: 1.25;
+    }
+
+    h3 {
+        line-height: 1.3;
+    }
+
+    p {
+        text-wrap: pretty;
+    }
+
+    a {
+        text-underline-position: from-font;
+        text-decoration-thickness: from-font;
+    }
+
+    :is(a, button, input, select, textarea, summary):focus-visible {
+        outline: 2px solid var(--color-forest);
+        outline-offset: 2px;
+    }
+}
+
+@layer components {
+    .np-card {
+        @apply bg-surface border border-line rounded-xl;
+    }
+
+    .np-card-interactive {
+        @apply bg-surface border border-line rounded-xl;
+        transition: transform 200ms var(--ease-out-expo), border-color 180ms ease;
+    }
+
+    .np-btn-primary {
+        @apply inline-flex items-center justify-center gap-2 min-h-11 sm:min-h-10 px-4 py-2 rounded-lg bg-forest hover:bg-forest-hover active:scale-[0.98] text-white text-sm font-semibold cursor-pointer;
+        transition: background-color 150ms ease, transform 140ms var(--ease-out-expo);
+    }
+
+    .np-btn-secondary {
+        @apply inline-flex items-center justify-center gap-2 min-h-11 sm:min-h-10 px-4 py-2 rounded-lg bg-surface hover:bg-subtle active:scale-[0.98] text-ink text-sm font-semibold border border-line-strong cursor-pointer;
+        transition: background-color 150ms ease, border-color 150ms ease, transform 140ms var(--ease-out-expo);
+    }
+
+    .np-btn-dark {
+        @apply inline-flex items-center justify-center gap-2 min-h-11 sm:min-h-10 px-4 py-2 rounded-lg bg-ink hover:bg-[#2A2D2A] active:scale-[0.98] text-white text-sm font-semibold cursor-pointer;
+        transition: background-color 150ms ease, transform 140ms var(--ease-out-expo);
+    }
+
+    .np-btn-danger {
+        @apply inline-flex items-center justify-center gap-2 min-h-11 sm:min-h-10 px-4 py-2 rounded-lg bg-fat hover:bg-[#822E27] active:scale-[0.98] text-white text-sm font-semibold cursor-pointer;
+        transition: background-color 150ms ease, transform 140ms var(--ease-out-expo);
+    }
+
+    .np-input {
+        @apply w-full min-h-11 sm:min-h-10 rounded-lg border border-line-strong bg-surface px-3.5 py-2 text-base sm:text-sm text-ink placeholder:text-ink-faint focus:border-forest focus:outline-none;
+        transition: border-color 150ms ease;
+    }
+
+    .np-label {
+        @apply block text-xs font-semibold tracking-[0.04em] uppercase text-ink-muted mb-1.5;
+    }
+
+    .np-kicker {
+        @apply text-xs font-semibold uppercase tracking-[0.06em] text-ink-faint;
+    }
+
+    .np-num {
+        font-variant-numeric: tabular-nums;
+    }
+}
+
+@keyframes np-enter-slow {
+    from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes np-fade {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.np-enter {
+    animation: np-enter-slow 520ms var(--ease-out-expo) both;
+}
+
+.np-enter-hero {
+    animation: np-enter-slow 760ms var(--ease-out-expo) both;
+}
+
+.np-delay-1 { animation-delay: 70ms; }
+.np-delay-2 { animation-delay: 140ms; }
+.np-delay-3 { animation-delay: 210ms; }
+.np-delay-4 { animation-delay: 280ms; }
+
+@media (hover: hover) and (pointer: fine) {
+    .np-card-interactive:hover {
+        border-color: var(--color-line-strong);
+        transform: translateY(-2px);
+    }
+}
+
+.np-progress-fill {
+    transform-origin: left center;
+    transition: transform 420ms var(--ease-out-expo);
+}
+
+html.np-no-enter .np-enter,
+html.np-no-enter .np-enter-hero {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+.np-flash {
+    animation: np-fade 240ms var(--ease-out-expo) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .np-progress-fill {
+        transition-duration: 120ms;
+    }
+
+    .np-enter,
+    .np-enter-hero {
+        animation-name: np-fade;
+        animation-duration: 320ms;
+    }
+
+    .np-delay-1,
+    .np-delay-2,
+    .np-delay-3,
+    .np-delay-4 {
+        animation-delay: 0ms;
+    }
+
+    .np-card-interactive:hover {
+        transform: none;
+    }
+}
